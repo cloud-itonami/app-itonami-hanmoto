@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-hanmoto
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.hanmotopublisherregister.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-hanmoto")
+  (:iri-base "https://itonami.cloud/ns/hanmoto-publisher-register#")
+
+  (class :hanmoto-publisher-register/PublishingHost
+    (:extends [:kotoba/Resource])
+    (:implements [:hanmoto-publisher-register/DomainGovernedArtifact])
+    (:primary-key :hanmoto-publisher-register/entityId)
+    (:required [:hanmoto-publisher-register/entityId :hanmoto-publisher-register/hostDomain :hanmoto-publisher-register/organisationName :hanmoto-publisher-register/isicCode :hanmoto-publisher-register/registrationTimestamp :hanmoto-publisher-register/isActive])
+    (:invariant "A PublishingHost must carry a valid ISIC Rev.5 code and a well-formed hostDomain; no personal accounts may be stored.")
+    (:meaning "governs the identity and classification of a publishing host within the register"))
+
+  (class :hanmoto-publisher-register/ServiceScope
+    (:extends [:kotoba/Resource])
+    (:implements [:hanmoto-publisher-register/DomainGovernedArtifact])
+    (:primary-key :hanmoto-publisher-register/entityId)
+    (:required [:hanmoto-publisher-register/entityId :hanmoto-publisher-register/scopeKey :hanmoto-publisher-register/scopeDescription :hanmoto-publisher-register/createdTimestamp])
+    (:invariant "A host may only operate under scopes that have been explicitly defined in the register; scope keys must match the :service/* namespace.")
+    (:meaning "enforces that a host's capabilities are bound to declared service scopes"))
+
+  (class :hanmoto-publisher-register/SoftwareOffer
+    (:extends [:kotoba/Resource])
+    (:implements [:hanmoto-publisher-register/DomainGovernedArtifact])
+    (:primary-key :hanmoto-publisher-register/entityId)
+    (:required [:hanmoto-publisher-register/entityId :hanmoto-publisher-register/offerName :hanmoto-publisher-register/offerVersion :hanmoto-publisher-register/licenseType :hanmoto-publisher-register/releaseTimestamp])
+    (:invariant "Each SoftwareOffer must have a non-empty offerName and a parseable offerVersion; offers are linked to exactly one or more hosts.")
+    (:meaning "tracks what software a publishing host provides or runs"))
+
+  (class :hanmoto-publisher-register/UsageRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:hanmoto-publisher-register/DomainGovernedArtifact])
+    (:primary-key :hanmoto-publisher-register/entityId)
+    (:required [:hanmoto-publisher-register/entityId :hanmoto-publisher-register/metricName :hanmoto-publisher-register/metricValue :hanmoto-publisher-register/measurementTimestamp :hanmoto-publisher-register/isVerified])
+    (:invariant "metricValue must be non-negative; measurementTimestamp must not be in the future relative to the register clock.")
+    (:meaning "captures quantitative scale metrics for publishing hosts"))
+
+  (class :hanmoto-publisher-register/CensusEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:hanmoto-publisher-register/DomainGovernedArtifact])
+    (:primary-key :hanmoto-publisher-register/entityId)
+    (:required [:hanmoto-publisher-register/entityId :hanmoto-publisher-register/censusDate :hanmoto-publisher-register/totalHosts :hanmoto-publisher-register/activeHosts :hanmoto-publisher-register/censusNotes])
+    (:invariant "A RegisterPrincipal must present a valid biscuit-sec token whose fingerprint matches the stored tokenFingerprint; revoked principals may not")
+    (:meaning "establishes who may mutate the register and under what cryptographic authority"))
+
+  (class :hanmoto-publisher-register/RegisterPrincipal
+    (:extends [:kotoba/Resource])
+    (:implements [:hanmoto-publisher-register/DomainGovernedArtifact])
+    (:primary-key :hanmoto-publisher-register/entityId)
+    (:required [:hanmoto-publisher-register/entityId :hanmoto-publisher-register/principalLabel :hanmoto-publisher-register/tokenFingerprint :hanmoto-publisher-register/issuedTimestamp :hanmoto-publisher-register/isRevoked])
+    (:invariant "activeHosts must be less than or equal to totalHosts; censusDate must be after the most recent host registrationTimestamp.")
+    (:meaning "ensures census snapshots are internally consistent with register state"))
+
+  (relation :hanmoto-publisher-register/hostOperatesUnderScope
+    (:from :hanmoto-publisher-register/PublishingHost)
+    (:to :hanmoto-publisher-register/ServiceScope)
+    (:foreign-key :hanmoto-publisher-register/entityId))
+
+  (relation :hanmoto-publisher-register/hostProvidesOffer
+    (:from :hanmoto-publisher-register/PublishingHost)
+    (:to :hanmoto-publisher-register/SoftwareOffer)
+    (:foreign-key :hanmoto-publisher-register/entityId))
+
+  (relation :hanmoto-publisher-register/hostAccumulatesUsage
+    (:from :hanmoto-publisher-register/PublishingHost)
+    (:to :hanmoto-publisher-register/UsageRecord)
+    (:foreign-key :hanmoto-publisher-register/entityId))
+
+  (relation :hanmoto-publisher-register/censusCoversHost
+    (:from :hanmoto-publisher-register/CensusEntry)
+    (:to :hanmoto-publisher-register/PublishingHost)
+    (:foreign-key :hanmoto-publisher-register/entityId))
+
+  (relation :hanmoto-publisher-register/principalAuthorisesHost
+    (:from :hanmoto-publisher-register/RegisterPrincipal)
+    (:to :hanmoto-publisher-register/PublishingHost)
+    (:foreign-key :hanmoto-publisher-register/entityId))
+
+  (action :hanmoto-publisher-register/register-publishing-host
+    (:target :hanmoto-publisher-register/PublishingHost)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a publishing host record in the hanmoto register, validating the ISIC code and domain format."))
+
+  (action :hanmoto-publisher-register/revoke-principal-token
+    (:target :hanmoto-publisher-register/RegisterPrincipal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a register principal as revoked, invalidating their biscuit-sec token for further register interactions."))
+
+  (action :hanmoto-publisher-register/record-usage-measurement
+    (:target :hanmoto-publisher-register/UsageRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a new usage measurement against a publishing host, capturing metric name, value, and verification status."))
+
+  (action :hanmoto-publisher-register/compile-census-snapshot
+    (:target :hanmoto-publisher-register/CensusEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generate a new census entry by aggregating current host counts and activity from the register."))
+
+  (action :hanmoto-publisher-register/bind-offer-to-host
+    (:target :hanmoto-publisher-register/SoftwareOffer)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Associate a software offer with a publishing host, characterising what software the host runs."))
+
+)
