@@ -2,7 +2,7 @@
   "actionTypes": {
     "bind-offer-to-host": {
       "apiName": "bind-offer-to-host",
-      "description": "Associate a software offer with a publishing host, characterising what software the host runs.",
+      "description": "Associates a software offer with a publishing host, establishing the host's capability to serve that offer.",
       "displayName": "Bind Offer to Host",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -100,13 +109,22 @@
             }
           }
         },
-        "licenseType": {
+        "isActive": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "LicenseType",
+          "displayName": "IsActive",
           "required": true,
+          "typeClasses": []
+        },
+        "lastModifiedTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastModifiedTimestamp",
+          "required": false,
           "typeClasses": []
         },
         "offerName": {
@@ -127,12 +145,21 @@
           "required": true,
           "typeClasses": []
         },
-        "releaseTimestamp": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ReleaseTimestamp",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -160,7 +187,7 @@
     },
     "compile-census-snapshot": {
       "apiName": "compile-census-snapshot",
-      "description": "Generate a new census entry by aggregating current host counts and activity from the register.",
+      "description": "Compiles an aggregate census snapshot capturing host and offer counts at the current point in time.",
       "displayName": "Compile Census Snapshot",
       "operations": [
         {
@@ -169,30 +196,21 @@
         }
       ],
       "parameters": {
-        "activeHosts": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ActiveHosts",
-          "required": true,
-          "typeClasses": []
-        },
-        "censusDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CensusDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "censusNotes": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CensusNotes",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "coverageRatio": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CoverageRatio",
           "required": false,
           "typeClasses": []
         },
@@ -285,12 +303,48 @@
             }
           }
         },
-        "totalHosts": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "snapshotTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SnapshotTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "totalHostCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "TotalHosts",
+          "displayName": "TotalHostCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "totalOfferCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalOfferCount",
           "required": true,
           "typeClasses": []
         },
@@ -318,7 +372,7 @@
     },
     "record-usage-measurement": {
       "apiName": "record-usage-measurement",
-      "description": "Log a new usage measurement against a publishing host, capturing metric name, value, and verification status.",
+      "description": "Records a usage measurement for a publishing host's interaction with a software offer.",
       "displayName": "Record Usage Measurement",
       "operations": [
         {
@@ -327,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -351,6 +414,15 @@
           },
           "description": "",
           "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "errorRate": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ErrorRate",
           "required": true,
           "typeClasses": []
         },
@@ -416,12 +488,12 @@
             }
           }
         },
-        "isVerified": {
+        "isCompliant": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsVerified",
+          "displayName": "IsCompliant",
           "required": false,
           "typeClasses": []
         },
@@ -434,21 +506,30 @@
           "required": true,
           "typeClasses": []
         },
-        "metricName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MetricName",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "metricValue": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "MetricValue",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requestCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RequestCount",
           "required": true,
           "typeClasses": []
         },
@@ -476,7 +557,7 @@
     },
     "register-publishing-host": {
       "apiName": "register-publishing-host",
-      "description": "Create or update a publishing host record in the hanmoto register, validating the ISIC code and domain format.",
+      "description": "Registers a new publishing host in the hanmoto register with its domain, service scope, and egress posture.",
       "displayName": "Register Publishing Host",
       "operations": [
         {
@@ -485,6 +566,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -583,31 +673,13 @@
           "required": true,
           "typeClasses": []
         },
-        "isActive": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "OntologyVerificationState",
           "required": false,
-          "typeClasses": []
-        },
-        "isicCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IsicCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "organisationName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OrganisationName",
-          "required": true,
           "typeClasses": []
         },
         "registrationTimestamp": {
@@ -616,7 +688,25 @@
           },
           "description": "",
           "displayName": "RegistrationTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "serviceScope": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ServiceScope",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -643,7 +733,7 @@
     },
     "revoke-principal-token": {
       "apiName": "revoke-principal-token",
-      "description": "Mark a register principal as revoked, invalidating their biscuit-sec token for further register interactions.",
+      "description": "Revokes a register principal's authentication token, preventing further authorized interactions.",
       "displayName": "Revoke Principal Token",
       "operations": [
         {
@@ -652,6 +742,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -747,7 +846,7 @@
           },
           "description": "",
           "displayName": "IsRevoked",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "issuedTimestamp": {
@@ -756,7 +855,16 @@
           },
           "description": "",
           "displayName": "IssuedTimestamp",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "principalLabel": {
@@ -768,12 +876,30 @@
           "required": true,
           "typeClasses": []
         },
-        "tokenFingerprint": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TokenFingerprint",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "revokedTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RevokedTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "tokenDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TokenDigest",
           "required": true,
           "typeClasses": []
         },
@@ -802,117 +928,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-hanmoto under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CensusEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -921,11 +1039,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "censusEntries",
-          "cardinality": "MANY",
-          "displayName": "censusEntries",
-          "linkTypeRid": "ri.CensusEntry.census-covers-host.PublishingHost",
-          "objectTypeApiName": "PublishingHost",
+          "apiName": "trackedOffer",
+          "cardinality": "ONE",
+          "displayName": "trackedOffer",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SoftwareOffer.offer-tracked-in-census.CensusEntry",
+          "objectTypeApiName": "SoftwareOffer",
           "status": "ACTIVE"
         }
       ],
@@ -933,7 +1052,7 @@
         "aliases": [],
         "apiName": "CensusEntry",
         "datasources": [],
-        "description": "A periodic census snapshot of the publishing host register, capturing aggregate state at a point in time.",
+        "description": "A snapshot record in the publishing census, capturing aggregate counts of hosts and offers at a point in time.",
         "displayName": "Census Entry",
         "icon": {
           "color": "#2D72D2",
@@ -943,36 +1062,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "activeHosts": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ActiveHosts",
-            "rid": "ri.CensusEntry.activeHosts",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "censusDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CensusDate",
-            "rid": "ri.CensusEntry.censusDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "censusNotes": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CensusNotes",
-            "rid": "ri.CensusEntry.censusNotes",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CensusEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coverageRatio": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CoverageRatio",
+            "rid": "ri.CensusEntry.coverageRatio",
             "status": {
               "type": "active"
             },
@@ -1039,12 +1146,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalHosts": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CensusEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CensusEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "snapshotTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SnapshotTimestamp",
+            "rid": "ri.CensusEntry.snapshotTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalHostCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "TotalHosts",
-            "rid": "ri.CensusEntry.totalHosts",
+            "displayName": "TotalHostCount",
+            "rid": "ri.CensusEntry.totalHostCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalOfferCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalOfferCount",
+            "rid": "ri.CensusEntry.totalOfferCount",
             "status": {
               "type": "active"
             },
@@ -1085,7 +1240,7 @@
     "PublishingHost": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1094,45 +1249,54 @@
       },
       "linkTypes": [
         {
-          "apiName": "hostRecords",
+          "apiName": "publishedOffers",
           "cardinality": "MANY",
-          "displayName": "hostRecords",
-          "linkTypeRid": "ri.PublishingHost.host-operates-under-scope.ServiceScope",
-          "objectTypeApiName": "ServiceScope",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "hostRecordsViaHostProvidesOffer",
-          "cardinality": "MANY",
-          "displayName": "hostRecordsViaHostProvidesOffer",
-          "linkTypeRid": "ri.PublishingHost.host-provides-offer.SoftwareOffer",
+          "displayName": "publishedOffers",
+          "linkTypeRid": "ri.PublishingHost.host-publishes-offer.SoftwareOffer",
           "objectTypeApiName": "SoftwareOffer",
           "status": "ACTIVE"
         },
         {
-          "apiName": "hostRecordsViaHostAccumulatesUsage",
+          "apiName": "usageRecords",
           "cardinality": "MANY",
-          "displayName": "hostRecordsViaHostAccumulatesUsage",
-          "linkTypeRid": "ri.PublishingHost.host-accumulates-usage.UsageRecord",
+          "displayName": "usageRecords",
+          "linkTypeRid": "ri.PublishingHost.host-measured-by-usage.UsageRecord",
           "objectTypeApiName": "UsageRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "hostRecord",
-          "cardinality": "ONE",
-          "displayName": "hostRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CensusEntry.census-covers-host.PublishingHost",
-          "objectTypeApiName": "CensusEntry",
+          "apiName": "governedHosts",
+          "cardinality": "MANY",
+          "displayName": "governedHosts",
+          "linkTypeRid": "ri.PublishingHost.host-governed-by-scope.ServiceScope",
+          "objectTypeApiName": "ServiceScope",
           "status": "ACTIVE"
         },
         {
-          "apiName": "hostRecordRef5",
+          "apiName": "authorizingPrincipal",
           "cardinality": "ONE",
-          "displayName": "hostRecordRef5",
+          "displayName": "authorizingPrincipal",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RegisterPrincipal.principal-authorises-host.PublishingHost",
+          "linkTypeRid": "ri.RegisterPrincipal.principal-authorizes-host.PublishingHost",
           "objectTypeApiName": "RegisterPrincipal",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hanmoto-publisher-register-to-repository-anchor.PublishingHost",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hanmoto-publisher-register-to-canonical-parent.PublishingHost",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1140,7 +1304,7 @@
         "aliases": [],
         "apiName": "PublishingHost",
         "datasources": [],
-        "description": "An organisation that publishes content on the open web, tracked as a resident record in the hanmoto register.",
+        "description": "A registered host that publishes content on the open web, identified by its domain and service scope.",
         "displayName": "Publishing Host",
         "icon": {
           "color": "#2D72D2",
@@ -1150,6 +1314,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PublishingHost.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1222,36 +1398,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.PublishingHost.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isicCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IsicCode",
-            "rid": "ri.PublishingHost.isicCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "organisationName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "OrganisationName",
-            "rid": "ri.PublishingHost.organisationName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PublishingHost.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1264,6 +1416,30 @@
             },
             "displayName": "RegistrationTimestamp",
             "rid": "ri.PublishingHost.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PublishingHost.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "serviceScope": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ServiceScope",
+            "rid": "ri.PublishingHost.serviceScope",
             "status": {
               "type": "active"
             },
@@ -1304,7 +1480,7 @@
     "RegisterPrincipal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1313,10 +1489,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "principalRecords",
+          "apiName": "authorizedHosts",
           "cardinality": "MANY",
-          "displayName": "principalRecords",
-          "linkTypeRid": "ri.RegisterPrincipal.principal-authorises-host.PublishingHost",
+          "displayName": "authorizedHosts",
+          "linkTypeRid": "ri.RegisterPrincipal.principal-authorizes-host.PublishingHost",
           "objectTypeApiName": "PublishingHost",
           "status": "ACTIVE"
         }
@@ -1325,7 +1501,7 @@
         "aliases": [],
         "apiName": "RegisterPrincipal",
         "datasources": [],
-        "description": "An authenticated principal (actor or operator) authorised to interact with the hanmoto register, identified by cryptographic token.",
+        "description": "An entity authorized to interact with the hanmoto register, identified by a principal token.",
         "displayName": "Register Principal",
         "icon": {
           "color": "#2D72D2",
@@ -1335,6 +1511,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RegisterPrincipal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1419,6 +1607,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RegisterPrincipal.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "principalLabel": {
             "dataType": {
               "type": "string"
@@ -1431,12 +1631,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tokenFingerprint": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TokenFingerprint",
-            "rid": "ri.RegisterPrincipal.tokenFingerprint",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RegisterPrincipal.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "revokedTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RevokedTimestamp",
+            "rid": "ri.RegisterPrincipal.revokedTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tokenDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TokenDigest",
+            "rid": "ri.RegisterPrincipal.tokenDigest",
             "status": {
               "type": "active"
             },
@@ -1477,7 +1701,7 @@
     "ServiceScope": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1486,11 +1710,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "scopeRecord",
+          "apiName": "governingScope",
           "cardinality": "ONE",
-          "displayName": "scopeRecord",
+          "displayName": "governingScope",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PublishingHost.host-operates-under-scope.ServiceScope",
+          "linkTypeRid": "ri.PublishingHost.host-governed-by-scope.ServiceScope",
           "objectTypeApiName": "PublishingHost",
           "status": "ACTIVE"
         }
@@ -1499,7 +1723,7 @@
         "aliases": [],
         "apiName": "ServiceScope",
         "datasources": [],
-        "description": "A declared scope of service under which a publishing host operates, used for access control and capability binding.",
+        "description": "A defined operational boundary within which publishing hosts and their offers are governed.",
         "displayName": "Service Scope",
         "icon": {
           "color": "#2D72D2",
@@ -1509,6 +1733,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ServiceScope.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1581,6 +1817,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.ServiceScope.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ServiceScope.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ServiceScope.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "scopeDescription": {
             "dataType": {
               "type": "string"
@@ -1593,12 +1865,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scopeKey": {
+          "scopeName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ScopeKey",
-            "rid": "ri.ServiceScope.scopeKey",
+            "displayName": "ScopeName",
+            "rid": "ri.ServiceScope.scopeName",
             "status": {
               "type": "active"
             },
@@ -1639,7 +1911,7 @@
     "SoftwareOffer": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1648,12 +1920,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "offerRecord",
+          "apiName": "publishingHost",
           "cardinality": "ONE",
-          "displayName": "offerRecord",
+          "displayName": "publishingHost",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PublishingHost.host-provides-offer.SoftwareOffer",
+          "linkTypeRid": "ri.PublishingHost.host-publishes-offer.SoftwareOffer",
           "objectTypeApiName": "PublishingHost",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "censusEntries",
+          "cardinality": "MANY",
+          "displayName": "censusEntries",
+          "linkTypeRid": "ri.SoftwareOffer.offer-tracked-in-census.CensusEntry",
+          "objectTypeApiName": "CensusEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1661,7 +1941,7 @@
         "aliases": [],
         "apiName": "SoftwareOffer",
         "datasources": [],
-        "description": "A software offering or platform capability that a publishing host provides, used to characterise what software the host runs.",
+        "description": "A software offering that a publishing host provides, including its version and execution constraints.",
         "displayName": "Software Offer",
         "icon": {
           "color": "#2D72D2",
@@ -1671,6 +1951,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SoftwareOffer.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1731,12 +2023,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "licenseType": {
+          "isActive": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "LicenseType",
-            "rid": "ri.SoftwareOffer.licenseType",
+            "displayName": "IsActive",
+            "rid": "ri.SoftwareOffer.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastModifiedTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastModifiedTimestamp",
+            "rid": "ri.SoftwareOffer.lastModifiedTimestamp",
             "status": {
               "type": "active"
             },
@@ -1767,12 +2071,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "releaseTimestamp": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ReleaseTimestamp",
-            "rid": "ri.SoftwareOffer.releaseTimestamp",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SoftwareOffer.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SoftwareOffer.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1813,7 +2129,7 @@
     "UsageRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1822,11 +2138,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "usageRecord",
+          "apiName": "measuredHost",
           "cardinality": "ONE",
-          "displayName": "usageRecord",
+          "displayName": "measuredHost",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PublishingHost.host-accumulates-usage.UsageRecord",
+          "linkTypeRid": "ri.PublishingHost.host-measured-by-usage.UsageRecord",
           "objectTypeApiName": "PublishingHost",
           "status": "ACTIVE"
         }
@@ -1835,7 +2151,7 @@
         "aliases": [],
         "apiName": "UsageRecord",
         "datasources": [],
-        "description": "A measured usage event or aggregate for a publishing host, capturing scale and activity metrics.",
+        "description": "A measurement of how a publishing host consumes or exercises a software offer.",
         "displayName": "Usage Record",
         "icon": {
           "color": "#2D72D2",
@@ -1845,6 +2161,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.UsageRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1881,6 +2209,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "errorRate": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ErrorRate",
+            "rid": "ri.UsageRecord.errorRate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1905,12 +2245,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "isCompliant": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.UsageRecord.isVerified",
+            "displayName": "IsCompliant",
+            "rid": "ri.UsageRecord.isCompliant",
             "status": {
               "type": "active"
             },
@@ -1929,24 +2269,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "metricName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MetricName",
-            "rid": "ri.UsageRecord.metricName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.UsageRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "metricValue": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "MetricValue",
-            "rid": "ri.UsageRecord.metricValue",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.UsageRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requestCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RequestCount",
+            "rid": "ri.UsageRecord.requestCount",
             "status": {
               "type": "active"
             },
@@ -1983,54 +2335,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hanmotoPublisherRegisterGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "hanmotoPublisherRegisterGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hanmoto-publisher-register-to-repository-anchor.PublishingHost",
+          "objectTypeApiName": "PublishingHost",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hanmotoPublisherRegisterDomainItems",
+          "cardinality": "MANY",
+          "displayName": "hanmotoPublisherRegisterDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hanmoto-publisher-register-to-canonical-parent.PublishingHost",
+          "objectTypeApiName": "PublishingHost",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiHanmoto",
-    "description": "Governed ontology for the hanmoto (版元) register of publishing hosts — which organisations publish on the open web, on what software, and at what scale.",
+    "description": "Governed ontology tracking which publishing hosts operate on the open web, what software they offer, and at what scale they are used.",
     "displayName": "Hanmoto Publisher Register",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hanmoto-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

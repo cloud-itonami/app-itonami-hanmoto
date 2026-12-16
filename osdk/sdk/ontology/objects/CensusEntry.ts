@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PublishingHost } from './PublishingHost.js';
+import type { SoftwareOffer } from './SoftwareOffer.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,41 +17,38 @@ import type {
 
 export namespace CensusEntry {
   export type PropertyKeys =
-    | 'activeHosts'
-    | 'censusDate'
-    | 'censusNotes'
+    | 'canonicalTargetId'
+    | 'coverageRatio'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'totalHosts'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'snapshotTimestamp'
+    | 'totalHostCount'
+    | 'totalOfferCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly censusEntries: PublishingHost.ObjectSet;
+    readonly trackedOffer: $SingleLinkAccessor<SoftwareOffer>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveHosts'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeHosts: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CensusDate'
+     *   display name: 'CoverageRatio'
      */
-    readonly censusDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CensusNotes'
-     */
-    readonly censusNotes: $PropType['string'] | undefined;
+    readonly coverageRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +82,33 @@ export namespace CensusEntry {
     /**
      *   property status: active
      *
-     *   display name: 'TotalHosts'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly totalHosts: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SnapshotTimestamp'
+     */
+    readonly snapshotTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalHostCount'
+     */
+    readonly totalHostCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalOfferCount'
+     */
+    readonly totalOfferCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface CensusEntry extends $ObjectTypeDefinition {
     strictProps: CensusEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CensusEntry';
-    description: 'A periodic census snapshot of the publishing host register, capturing aggregate state at a point in time.';
+    description: 'A snapshot record in the publishing census, capturing aggregate counts of hosts and offers at a point in time.';
     displayName: 'Census Entry';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface CensusEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      censusEntries: $ObjectMetadata.Link<PublishingHost, true>;
+      trackedOffer: $ObjectMetadata.Link<SoftwareOffer, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,21 +175,15 @@ export interface CensusEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveHosts'
+       *   display name: 'CanonicalTargetId'
        */
-      activeHosts: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CensusDate'
+       *   display name: 'CoverageRatio'
        */
-      censusDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CensusNotes'
-       */
-      censusNotes: $PropertyDef<'string', 'nullable', 'single'>;
+      coverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +217,33 @@ export interface CensusEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TotalHosts'
+       *   display name: 'OntologyVerificationState'
        */
-      totalHosts: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SnapshotTimestamp'
+       */
+      snapshotTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalHostCount'
+       */
+      totalHostCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalOfferCount'
+       */
+      totalOfferCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

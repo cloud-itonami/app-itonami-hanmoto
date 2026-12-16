@@ -17,6 +17,7 @@ import type {
 
 export namespace RegisterPrincipal {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -24,16 +25,25 @@ export namespace RegisterPrincipal {
     | 'governanceStatus'
     | 'isRevoked'
     | 'issuedTimestamp'
+    | 'ontologyVerificationState'
     | 'principalLabel'
-    | 'tokenFingerprint'
+    | 'repositoryAnchorId'
+    | 'revokedTimestamp'
+    | 'tokenDigest'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly principalRecords: PublishingHost.ObjectSet;
+    readonly authorizedHosts: PublishingHost.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +89,33 @@ export namespace RegisterPrincipal {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PrincipalLabel'
      */
     readonly principalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TokenFingerprint'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly tokenFingerprint: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RevokedTimestamp'
+     */
+    readonly revokedTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TokenDigest'
+     */
+    readonly tokenDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface RegisterPrincipal extends $ObjectTypeDefinition {
     strictProps: RegisterPrincipal.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RegisterPrincipal';
-    description: 'An authenticated principal (actor or operator) authorised to interact with the hanmoto register, identified by cryptographic token.';
+    description: 'An entity authorized to interact with the hanmoto register, identified by a principal token.';
     displayName: 'Register Principal';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,24 @@ export interface RegisterPrincipal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      principalRecords: $ObjectMetadata.Link<PublishingHost, true>;
+      authorizedHosts: $ObjectMetadata.Link<PublishingHost, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +230,33 @@ export interface RegisterPrincipal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PrincipalLabel'
        */
       principalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TokenFingerprint'
+       *   display name: 'RepositoryAnchorId'
        */
-      tokenFingerprint: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RevokedTimestamp'
+       */
+      revokedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TokenDigest'
+       */
+      tokenDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

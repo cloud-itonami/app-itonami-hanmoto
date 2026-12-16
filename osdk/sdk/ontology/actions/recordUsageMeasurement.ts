@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordUsageMeasurement {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,6 +35,12 @@ export namespace recordUsageMeasurement {
       nullable: false;
       type: 'string';
     };
+    errorRate: {
+      displayName: 'ErrorRate';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,8 +53,8 @@ export namespace recordUsageMeasurement {
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    isCompliant: {
+      displayName: 'IsCompliant';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -53,17 +65,23 @@ export namespace recordUsageMeasurement {
       nullable: false;
       type: 'timestamp';
     };
-    metricName: {
-      displayName: 'MetricName';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    metricValue: {
-      displayName: 'MetricValue';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    requestCount: {
+      displayName: 'RequestCount';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +98,32 @@ export namespace recordUsageMeasurement {
   };
 
   /**
-   * Log a new usage measurement against a publishing host, capturing metric name, value, and verification status.
+   * Records a usage measurement for a publishing host's interaction with a software offer.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
+    readonly errorRate: ActionParam.PrimitiveType<'double'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isCompliant?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly measurementTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly metricName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly metricValue: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly requestCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace recordUsageMeasurement {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Log a new usage measurement against a publishing host, capturing metric name, value, and verification status.
+     * Records a usage measurement for a publishing host's interaction with a software offer.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordUsageMeasurement.Params,
@@ -124,28 +148,31 @@ export namespace recordUsageMeasurement {
 }
 
 /**
- * Log a new usage measurement against a publishing host, capturing metric name, value, and verification status.
+ * Records a usage measurement for a publishing host's interaction with a software offer.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"double">} errorRate
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isCompliant]
  * @param {ActionParam.PrimitiveType<"timestamp">} measurementTimestamp
- * @param {ActionParam.PrimitiveType<"string">} metricName
- * @param {ActionParam.PrimitiveType<"double">} metricValue
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} requestCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordUsageMeasurement extends ActionDefinition<recordUsageMeasurement.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordUsageMeasurement';
-    description: 'Log a new usage measurement against a publishing host, capturing metric name, value, and verification status.';
+    description: "Records a usage measurement for a publishing host's interaction with a software offer.";
     displayName: 'Record Usage Measurement';
     modifiedEntities: {
       UsageRecord: {

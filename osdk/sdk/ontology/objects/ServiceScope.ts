@@ -17,22 +17,32 @@ import type {
 
 export namespace ServiceScope {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'createdTimestamp'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'scopeDescription'
-    | 'scopeKey'
+    | 'scopeName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly scopeRecord: $SingleLinkAccessor<PublishingHost>;
+    readonly governingScope: $SingleLinkAccessor<PublishingHost>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +82,33 @@ export namespace ServiceScope {
     /**
      *   property status: active
      *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ScopeDescription'
      */
     readonly scopeDescription: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScopeKey'
+     *   display name: 'ScopeName'
      */
-    readonly scopeKey: $PropType['string'] | undefined;
+    readonly scopeName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +151,7 @@ export interface ServiceScope extends $ObjectTypeDefinition {
     strictProps: ServiceScope.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ServiceScope';
-    description: 'A declared scope of service under which a publishing host operates, used for access control and capability binding.';
+    description: 'A defined operational boundary within which publishing hosts and their offers are governed.';
     displayName: 'Service Scope';
     icon: {
       type: 'blueprint';
@@ -132,18 +160,24 @@ export interface ServiceScope extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      scopeRecord: $ObjectMetadata.Link<PublishingHost, false>;
+      governingScope: $ObjectMetadata.Link<PublishingHost, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +217,33 @@ export interface ServiceScope extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ScopeDescription'
        */
       scopeDescription: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScopeKey'
+       *   display name: 'ScopeName'
        */
-      scopeKey: $PropertyDef<'string', 'nullable', 'single'>;
+      scopeName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

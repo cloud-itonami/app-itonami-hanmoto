@@ -1,11 +1,12 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ServiceScope } from './ServiceScope.js';
 import type { SoftwareOffer } from './SoftwareOffer.js';
 import type { UsageRecord } from './UsageRecord.js';
-import type { CensusEntry } from './CensusEntry.js';
+import type { ServiceScope } from './ServiceScope.js';
 import type { RegisterPrincipal } from './RegisterPrincipal.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,28 +22,36 @@ import type {
 
 export namespace PublishingHost {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'hostDomain'
-    | 'isActive'
-    | 'isicCode'
-    | 'organisationName'
+    | 'ontologyVerificationState'
     | 'registrationTimestamp'
+    | 'repositoryAnchorId'
+    | 'serviceScope'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly hostRecord: $SingleLinkAccessor<CensusEntry>;
-    readonly hostRecordRef5: $SingleLinkAccessor<RegisterPrincipal>;
-    readonly hostRecords: ServiceScope.ObjectSet;
-    readonly hostRecordsViaHostAccumulatesUsage: UsageRecord.ObjectSet;
-    readonly hostRecordsViaHostProvidesOffer: SoftwareOffer.ObjectSet;
+    readonly authorizingPrincipal: $SingleLinkAccessor<RegisterPrincipal>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly governedHosts: ServiceScope.ObjectSet;
+    readonly publishedOffers: SoftwareOffer.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly usageRecords: UsageRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,27 +91,27 @@ export namespace PublishingHost {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'IsicCode'
-     */
-    readonly isicCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'OrganisationName'
-     */
-    readonly organisationName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RegistrationTimestamp'
      */
     readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ServiceScope'
+     */
+    readonly serviceScope: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -145,7 +154,7 @@ export interface PublishingHost extends $ObjectTypeDefinition {
     strictProps: PublishingHost.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PublishingHost';
-    description: 'An organisation that publishes content on the open web, tracked as a resident record in the hanmoto register.';
+    description: 'A registered host that publishes content on the open web, identified by its domain and service scope.';
     displayName: 'Publishing Host';
     icon: {
       type: 'blueprint';
@@ -154,22 +163,29 @@ export interface PublishingHost extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hostRecord: $ObjectMetadata.Link<CensusEntry, false>;
-      hostRecordRef5: $ObjectMetadata.Link<RegisterPrincipal, false>;
-      hostRecords: $ObjectMetadata.Link<ServiceScope, true>;
-      hostRecordsViaHostAccumulatesUsage: $ObjectMetadata.Link<UsageRecord, true>;
-      hostRecordsViaHostProvidesOffer: $ObjectMetadata.Link<SoftwareOffer, true>;
+      authorizingPrincipal: $ObjectMetadata.Link<RegisterPrincipal, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      governedHosts: $ObjectMetadata.Link<ServiceScope, true>;
+      publishedOffers: $ObjectMetadata.Link<SoftwareOffer, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      usageRecords: $ObjectMetadata.Link<UsageRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,27 +225,27 @@ export interface PublishingHost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'IsicCode'
-       */
-      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'OrganisationName'
-       */
-      organisationName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RegistrationTimestamp'
        */
       registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ServiceScope'
+       */
+      serviceScope: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

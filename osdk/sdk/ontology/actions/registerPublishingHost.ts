@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerPublishingHost {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,29 +53,29 @@ export namespace registerPublishingHost {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    isicCode: {
-      displayName: 'IsicCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    organisationName: {
-      displayName: 'OrganisationName';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     registrationTimestamp: {
       displayName: 'RegistrationTimestamp';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    serviceScope: {
+      displayName: 'ServiceScope';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +92,11 @@ export namespace registerPublishingHost {
   };
 
   /**
-   * Create or update a publishing host record in the hanmoto register, validating the ISIC code and domain format.
+   * Registers a new publishing host in the hanmoto register with its domain, service scope, and egress posture.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -101,13 +109,13 @@ export namespace registerPublishingHost {
 
     readonly hostDomain: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly isicCode: ActionParam.PrimitiveType<'string'>;
+    readonly registrationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly organisationName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly registrationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly serviceScope: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace registerPublishingHost {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create or update a publishing host record in the hanmoto register, validating the ISIC code and domain format.
+     * Registers a new publishing host in the hanmoto register with its domain, service scope, and egress posture.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerPublishingHost.Params,
@@ -132,29 +140,30 @@ export namespace registerPublishingHost {
 }
 
 /**
- * Create or update a publishing host record in the hanmoto register, validating the ISIC code and domain format.
+ * Registers a new publishing host in the hanmoto register with its domain, service scope, and egress posture.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} hostDomain
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} isicCode
- * @param {ActionParam.PrimitiveType<"string">} organisationName
- * @param {ActionParam.PrimitiveType<"timestamp">} [registrationTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registrationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} serviceScope
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerPublishingHost extends ActionDefinition<registerPublishingHost.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerPublishingHost';
-    description: 'Create or update a publishing host record in the hanmoto register, validating the ISIC code and domain format.';
+    description: 'Registers a new publishing host in the hanmoto register with its domain, service scope, and egress posture.';
     displayName: 'Register Publishing Host';
     modifiedEntities: {
       PublishingHost: {

@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PublishingHost } from './PublishingHost.js';
+import type { CensusEntry } from './CensusEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,33 @@ import type {
 
 export namespace SoftwareOffer {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'licenseType'
+    | 'isActive'
+    | 'lastModifiedTimestamp'
     | 'offerName'
     | 'offerVersion'
-    | 'releaseTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly offerRecord: $SingleLinkAccessor<PublishingHost>;
+    readonly censusEntries: CensusEntry.ObjectSet;
+    readonly publishingHost: $SingleLinkAccessor<PublishingHost>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,9 +78,15 @@ export namespace SoftwareOffer {
     /**
      *   property status: active
      *
-     *   display name: 'LicenseType'
+     *   display name: 'IsActive'
      */
-    readonly licenseType: $PropType['string'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastModifiedTimestamp'
+     */
+    readonly lastModifiedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +102,15 @@ export namespace SoftwareOffer {
     /**
      *   property status: active
      *
-     *   display name: 'ReleaseTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly releaseTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +153,7 @@ export interface SoftwareOffer extends $ObjectTypeDefinition {
     strictProps: SoftwareOffer.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SoftwareOffer';
-    description: 'A software offering or platform capability that a publishing host provides, used to characterise what software the host runs.';
+    description: 'A software offering that a publishing host provides, including its version and execution constraints.';
     displayName: 'Software Offer';
     icon: {
       type: 'blueprint';
@@ -139,18 +162,25 @@ export interface SoftwareOffer extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      offerRecord: $ObjectMetadata.Link<PublishingHost, false>;
+      censusEntries: $ObjectMetadata.Link<CensusEntry, true>;
+      publishingHost: $ObjectMetadata.Link<PublishingHost, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +214,15 @@ export interface SoftwareOffer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LicenseType'
+       *   display name: 'IsActive'
        */
-      licenseType: $PropertyDef<'string', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastModifiedTimestamp'
+       */
+      lastModifiedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +238,15 @@ export interface SoftwareOffer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReleaseTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      releaseTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

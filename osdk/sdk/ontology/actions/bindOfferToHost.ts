@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace bindOfferToHost {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,11 +47,17 @@ export namespace bindOfferToHost {
       nullable: false;
       type: 'string';
     };
-    licenseType: {
-      displayName: 'LicenseType';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'boolean';
+    };
+    lastModifiedTimestamp: {
+      displayName: 'LastModifiedTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     offerName: {
       displayName: 'OfferName';
@@ -59,11 +71,17 @@ export namespace bindOfferToHost {
       nullable: false;
       type: 'string';
     };
-    releaseTimestamp: {
-      displayName: 'ReleaseTimestamp';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +98,11 @@ export namespace bindOfferToHost {
   };
 
   /**
-   * Associate a software offer with a publishing host, characterising what software the host runs.
+   * Associates a software offer with a publishing host, establishing the host's capability to serve that offer.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +113,17 @@ export namespace bindOfferToHost {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly licenseType: ActionParam.PrimitiveType<'string'>;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly lastModifiedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly offerName: ActionParam.PrimitiveType<'string'>;
 
     readonly offerVersion: ActionParam.PrimitiveType<'string'>;
 
-    readonly releaseTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace bindOfferToHost {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Associate a software offer with a publishing host, characterising what software the host runs.
+     * Associates a software offer with a publishing host, establishing the host's capability to serve that offer.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: bindOfferToHost.Params,
@@ -124,28 +148,31 @@ export namespace bindOfferToHost {
 }
 
 /**
- * Associate a software offer with a publishing host, characterising what software the host runs.
+ * Associates a software offer with a publishing host, establishing the host's capability to serve that offer.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} licenseType
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} offerName
  * @param {ActionParam.PrimitiveType<"string">} offerVersion
- * @param {ActionParam.PrimitiveType<"timestamp">} [releaseTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface bindOfferToHost extends ActionDefinition<bindOfferToHost.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'bindOfferToHost';
-    description: 'Associate a software offer with a publishing host, characterising what software the host runs.';
+    description: "Associates a software offer with a publishing host, establishing the host's capability to serve that offer.";
     displayName: 'Bind Offer to Host';
     modifiedEntities: {
       SoftwareOffer: {
