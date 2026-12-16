@@ -11,23 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace compileCensusSnapshot {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activeHosts: {
-      displayName: 'ActiveHosts';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    censusDate: {
-      displayName: 'CensusDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    censusNotes: {
-      displayName: 'CensusNotes';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    coverageRatio: {
+      displayName: 'CoverageRatio';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -59,8 +53,32 @@ export namespace compileCensusSnapshot {
       nullable: false;
       type: 'string';
     };
-    totalHosts: {
-      displayName: 'TotalHosts';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    snapshotTimestamp: {
+      displayName: 'SnapshotTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    totalHostCount: {
+      displayName: 'TotalHostCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    totalOfferCount: {
+      displayName: 'TotalOfferCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
@@ -80,14 +98,12 @@ export namespace compileCensusSnapshot {
   };
 
   /**
-   * Generate a new census entry by aggregating current host counts and activity from the register.
+   * Compiles an aggregate census snapshot capturing host and offer counts at the current point in time.
    */
   export interface Params {
-    readonly activeHosts: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly censusDate: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly censusNotes?: ActionParam.PrimitiveType<'string'> | null;
+    readonly coverageRatio?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,7 +115,15 @@ export namespace compileCensusSnapshot {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly totalHosts: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly snapshotTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly totalHostCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly totalOfferCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace compileCensusSnapshot {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generate a new census entry by aggregating current host counts and activity from the register.
+     * Compiles an aggregate census snapshot capturing host and offer counts at the current point in time.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: compileCensusSnapshot.Params,
@@ -124,28 +148,31 @@ export namespace compileCensusSnapshot {
 }
 
 /**
- * Generate a new census entry by aggregating current host counts and activity from the register.
+ * Compiles an aggregate census snapshot capturing host and offer counts at the current point in time.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} activeHosts
- * @param {ActionParam.PrimitiveType<"timestamp">} censusDate
- * @param {ActionParam.PrimitiveType<"string">} [censusNotes]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} [coverageRatio]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} totalHosts
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} snapshotTimestamp
+ * @param {ActionParam.PrimitiveType<"integer">} totalHostCount
+ * @param {ActionParam.PrimitiveType<"integer">} totalOfferCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface compileCensusSnapshot extends ActionDefinition<compileCensusSnapshot.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'compileCensusSnapshot';
-    description: 'Generate a new census entry by aggregating current host counts and activity from the register.';
+    description: 'Compiles an aggregate census snapshot capturing host and offer counts at the current point in time.';
     displayName: 'Compile Census Snapshot';
     modifiedEntities: {
       CensusEntry: {

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace revokePrincipalToken {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -44,14 +50,20 @@ export namespace revokePrincipalToken {
     isRevoked: {
       displayName: 'IsRevoked';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
     issuedTimestamp: {
       displayName: 'IssuedTimestamp';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     principalLabel: {
       displayName: 'PrincipalLabel';
@@ -59,8 +71,20 @@ export namespace revokePrincipalToken {
       nullable: false;
       type: 'string';
     };
-    tokenFingerprint: {
-      displayName: 'TokenFingerprint';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revokedTimestamp: {
+      displayName: 'RevokedTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    tokenDigest: {
+      displayName: 'TokenDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,9 +104,11 @@ export namespace revokePrincipalToken {
   };
 
   /**
-   * Mark a register principal as revoked, invalidating their biscuit-sec token for further register interactions.
+   * Revokes a register principal's authentication token, preventing further authorized interactions.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +119,19 @@ export namespace revokePrincipalToken {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isRevoked?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isRevoked: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly issuedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly issuedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly principalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly tokenFingerprint: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly revokedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly tokenDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace revokePrincipalToken {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a register principal as revoked, invalidating their biscuit-sec token for further register interactions.
+     * Revokes a register principal's authentication token, preventing further authorized interactions.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: revokePrincipalToken.Params,
@@ -124,28 +156,32 @@ export namespace revokePrincipalToken {
 }
 
 /**
- * Mark a register principal as revoked, invalidating their biscuit-sec token for further register interactions.
+ * Revokes a register principal's authentication token, preventing further authorized interactions.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isRevoked]
- * @param {ActionParam.PrimitiveType<"timestamp">} issuedTimestamp
+ * @param {ActionParam.PrimitiveType<"boolean">} isRevoked
+ * @param {ActionParam.PrimitiveType<"timestamp">} [issuedTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} principalLabel
- * @param {ActionParam.PrimitiveType<"string">} tokenFingerprint
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [revokedTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} tokenDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface revokePrincipalToken extends ActionDefinition<revokePrincipalToken.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'revokePrincipalToken';
-    description: 'Mark a register principal as revoked, invalidating their biscuit-sec token for further register interactions.';
+    description: "Revokes a register principal's authentication token, preventing further authorized interactions.";
     displayName: 'Revoke Principal Token';
     modifiedEntities: {
       RegisterPrincipal: {

@@ -17,23 +17,32 @@ import type {
 
 export namespace UsageRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'errorRate'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
+    | 'isCompliant'
     | 'measurementTimestamp'
-    | 'metricName'
-    | 'metricValue'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'requestCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly usageRecord: $SingleLinkAccessor<PublishingHost>;
+    readonly measuredHost: $SingleLinkAccessor<PublishingHost>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,6 +64,12 @@ export namespace UsageRecord {
     /**
      *   property status: active
      *
+     *   display name: 'ErrorRate'
+     */
+    readonly errorRate: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -67,9 +82,9 @@ export namespace UsageRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'IsCompliant'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly isCompliant: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +94,21 @@ export namespace UsageRecord {
     /**
      *   property status: active
      *
-     *   display name: 'MetricName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly metricName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MetricValue'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly metricValue: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequestCount'
+     */
+    readonly requestCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface UsageRecord extends $ObjectTypeDefinition {
     strictProps: UsageRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'UsageRecord';
-    description: 'A measured usage event or aggregate for a publishing host, capturing scale and activity metrics.';
+    description: 'A measurement of how a publishing host consumes or exercises a software offer.';
     displayName: 'Usage Record';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface UsageRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      usageRecord: $ObjectMetadata.Link<PublishingHost, false>;
+      measuredHost: $ObjectMetadata.Link<PublishingHost, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,6 +199,12 @@ export interface UsageRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ErrorRate'
+       */
+      errorRate: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -184,9 +217,9 @@ export interface UsageRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'IsCompliant'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +229,21 @@ export interface UsageRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MetricName'
+       *   display name: 'OntologyVerificationState'
        */
-      metricName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MetricValue'
+       *   display name: 'RepositoryAnchorId'
        */
-      metricValue: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequestCount'
+       */
+      requestCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
